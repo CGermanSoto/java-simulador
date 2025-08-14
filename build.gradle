@@ -30,6 +30,12 @@ dependencies {
 
 	testCompileOnly 'org.projectlombok:lombok:1.18.32'
 	testAnnotationProcessor 'org.projectlombok:lombok:1.18.32'
+
+	// Spring Boot Web para @RestController, @GetMapping, @PostMapping, etc.
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+
+	// Validación con @Validated y @Valid
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
 }
 
 tasks.named('test') {
