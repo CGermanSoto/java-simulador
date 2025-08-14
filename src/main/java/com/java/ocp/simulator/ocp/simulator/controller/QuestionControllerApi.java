@@ -1,14 +1,13 @@
 package com.java.ocp.simulator.ocp.simulator.controller;
 
 
-import com.java.ocp.simulator.ocp.simulator.model.entity.Question;
+import com.java.ocp.simulator.ocp.simulator.model.request.QuestionRequest;
 import com.java.ocp.simulator.ocp.simulator.model.response.QuestionResponse;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @Validated
@@ -28,29 +27,33 @@ public interface QuestionControllerApi {
      *
      * @return a list of all questions
      */
-    String getAllQuestions();
+    @GetMapping("/all")
+    List<QuestionResponse> getAllQuestions();
 
     /**
      * Adds a new question.
      *
-     * @param question the question to add
+     * @param questionRequest the question to add
      * @return the added question
      */
-    String addQuestion(String question);
+    @PostMapping("/add")
+    Void addQuestion(@RequestBody QuestionRequest questionRequest);
 
     /**
      * Updates an existing question.
      *
      * @param id       the ID of the question to update
-     * @param question the updated question data
+     * @param questionRequest the updated question data
      * @return the updated question
      */
-    String updateQuestion(Long id, String question);
+    @PutMapping("/{id}")
+    Void updateQuestion(@PathVariable("id")Long id, @RequestBody QuestionRequest questionRequest);
 
     /**
      * Deletes a question by its ID.
      *
      * @param id the ID of the question to delete
      */
-    void deleteQuestion(Long id);
+    @DeleteMapping("/{id}")
+    void deleteQuestion(@PathVariable("id") Long id);
 }

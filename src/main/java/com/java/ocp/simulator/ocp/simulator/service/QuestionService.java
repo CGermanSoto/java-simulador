@@ -4,8 +4,12 @@ import com.java.ocp.simulator.ocp.simulator.mapper.QuestionMapper;
 import com.java.ocp.simulator.ocp.simulator.model.entity.Question;
 import com.java.ocp.simulator.ocp.simulator.model.response.QuestionResponse;
 import com.java.ocp.simulator.ocp.simulator.repository.QuestionRepository;
+import com.java.ocp.simulator.ocp.simulator.utils.Constants;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 
 @Service
@@ -18,14 +22,19 @@ public class QuestionService {
     // Example method to get a question by ID
     public QuestionResponse getQuestionById(Long id) {
         Question entity = questionRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Question not found with ID: " + id));
+                .orElseThrow(() -> new RuntimeException(Constants.NO_QUESTIONS_FOUND + id));
         return questionMapper.toResponse(entity);
     }
 
     // Example method to get all questions
-    public String getAllQuestions() {
-        // Logic to retrieve all questions
-        return "All questions";
+    public List<QuestionResponse> getAllQuestions() {
+        List<Question> entity = questionRepository.findAll();
+        if (entity.isEmpty()) {
+            throw new RuntimeException(Constants.NO_QUESTIONS_FOUND);
+        }
+        return entity.stream()
+                .map(questionMapper::toResponse)
+                .collect(Collectors.toList());
     }
 
     // Example method to add a new question
