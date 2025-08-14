@@ -23,22 +23,22 @@ public class QuestionController implements QuestionControllerApi {
 
     @Override
     public List<QuestionResponse> getAllQuestions() {
-        return null;
+        return questionService.getAllQuestions();
     }
 
     @Override
-    public Void addQuestion(QuestionRequest questionRequest) {
-        return null;
+    public QuestionResponse addQuestion(QuestionRequest questionRequest) {
+        return questionService.addQuestion(questionRequest);
     }
 
     @Override
-    public Void updateQuestion(Long id, QuestionRequest questionRequest) {
-        return null;
+    public QuestionResponse updateQuestion(QuestionRequest questionRequest) {
+        return questionService.updateQuestion(questionRequest);
     }
 
     @Override
     public void deleteQuestion(Long id) {
-
+        questionService.deleteQuestion(id);
     }
 
 }

@@ -8,7 +8,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @Validated
 @RequestMapping("/questions")
@@ -37,17 +36,16 @@ public interface QuestionControllerApi {
      * @return the added question
      */
     @PostMapping("/add")
-    Void addQuestion(@RequestBody QuestionRequest questionRequest);
+    QuestionResponse addQuestion(@RequestBody QuestionRequest questionRequest);
 
     /**
      * Updates an existing question.
      *
-     * @param id       the ID of the question to update
      * @param questionRequest the updated question data
      * @return the updated question
      */
-    @PutMapping("/{id}")
-    Void updateQuestion(@PathVariable("id")Long id, @RequestBody QuestionRequest questionRequest);
+    @PutMapping
+    QuestionResponse updateQuestion(@RequestBody QuestionRequest questionRequest);
 
     /**
      * Deletes a question by its ID.

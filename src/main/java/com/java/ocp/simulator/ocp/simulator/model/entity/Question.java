@@ -1,14 +1,14 @@
 package com.java.ocp.simulator.ocp.simulator.model.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @Setter
 @Getter
 @RequiredArgsConstructor
+@AllArgsConstructor
+@Builder
 @Table(name = "question")
 public class Question {
 
